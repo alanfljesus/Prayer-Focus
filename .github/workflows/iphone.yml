@@ -16,3 +16,20 @@ jobs:
           persist-credentials: false
       - name: Check daily behavior and compile app and extensions
         run: ./Scripts/build-ios.sh
+  simulator:
+    name: Launch on iPhone Simulator
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build and launch without Apple credentials
+        run: ./Scripts/check-simulator.sh
+      - name: Save simulator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPhone-Simulator
+          path: build/Prayer-Focus.png
+          if-no-files-found: error
+          retention-days: 7
