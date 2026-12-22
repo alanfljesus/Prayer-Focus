@@ -1,0 +1,9 @@
+// Replace with an identifier registered to your team. The group is group.<identifier>.
+PRAYER_BUNDLE_ID = com.alanfljesus.PrayerFocus
+// DEVELOPMENT_TEAM = ABCDE12345
+
+// The new shield response is present from iOS SDK 26.5. Keep older SDKs buildable.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphone*26.5*] = $(inherited) PRAYER_DIRECT_OPEN
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphone*26.6*] = $(inherited) PRAYER_DIRECT_OPEN
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphone*27.*] = $(inherited) PRAYER_DIRECT_OPEN
+#include? "Signing.local.xcconfig"
